@@ -1,11 +1,11 @@
 {
   "name": "locationdl",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Chrome extension that routes downloads into subfolders using domain, filename and extension rules.",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test tests/rules.test.mjs tests/download-origin.test.mjs tests/coop.test.mjs tests/coop-flow.test.mjs",
     "icons": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/make-icons.ps1"
   }
 }

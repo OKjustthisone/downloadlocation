@@ -2,13 +2,19 @@
   "manifest_version": 3,
   "name": "LocationDL — 下载位置路由",
   "short_name": "LocationDL",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "按域名/URL、文件名关键词和扩展名规则，自动将下载文件保存到“下载”目录下的指定子文件夹。",
   "minimum_chrome_version": "109",
   "permissions": [
     "downloads",
     "storage"
   ],
+  "externally_connectable": {
+    "ids": [
+      "dkibcbailnnigdehoiknkogbigjeafph",
+      "lpoadklapakmjamheidlopjchondfccb"
+    ]
+  },
   "background": {
     "service_worker": "background.js",
     "type": "module"

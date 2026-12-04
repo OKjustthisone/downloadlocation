@@ -216,7 +216,7 @@
         <div class="panel-head">
           <div>
             <h2 id="historyHeading">最近路由</h2>
-            <p>最近 50 条由规则或回退文件夹处理的下载。</p>
+            <p>最近 50 条由规则、回退文件夹或协作扩展处理的下载。</p>
           </div>
           <div class="btn-row">
             <button id="refreshBtn" class="btn btn-ghost btn-sm" type="button">
@@ -250,7 +250,11 @@
           <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
           <span><strong>关于保存位置：</strong>Chrome 扩展只能将文件保存到系统默认“下载”目录的子文件夹中，无法直接写入任意磁盘路径。这是浏览器的安全限制。</span>
         </p>
-        <p>LocationDL v1.0.0 · 本地运行 · 无网络请求 · 规则按顺序匹配</p>
+        <p class="limitation">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <span><strong>与其他扩展共存：</strong>由其他扩展发起的下载会被跳过，LocationDL 不会套用自己的规则。troninfo 和 sharepointmap 已接入协作模式：导出前会登记原始相对路径，LocationDL 原样建议该路径。未接入协作的扩展仍可能受 Chrome 文件名仲裁影响。</span>
+        </p>
+        <p>LocationDL v1.1.0 · 本地运行 · 无网络请求 · 规则按顺序匹配</p>
       </footer>
     </main>
   </div>

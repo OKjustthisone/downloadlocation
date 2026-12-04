@@ -156,8 +156,19 @@ function renderRecent() {
 
   els.recentList.innerHTML = rows
     .map((entry) => {
-      const ruleName = entry.ruleName || (entry.source === 'fallback' ? '回退文件夹' : '规则');
-      const fallbackClass = entry.source === 'fallback' ? ' fallback' : '';
+      const ruleName =
+        entry.ruleName ||
+        (entry.source === 'fallback'
+          ? '回退文件夹'
+          : entry.source === 'coop'
+            ? '协作扩展'
+            : '规则');
+      const fallbackClass =
+        entry.source === 'fallback'
+          ? ' fallback'
+          : entry.source === 'coop'
+            ? ' coop'
+            : '';
       const file = entry.base || '下载文件';
       const path = displayPath(entry.path || '');
 

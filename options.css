@@ -1280,6 +1280,11 @@ textarea[aria-invalid="true"] {
   color: var(--amber);
 }
 
+.history-rule.coop {
+  background: var(--green-soft);
+  color: var(--green-strong);
+}
+
 .history-path {
   display: inline-block;
   max-width: 300px;

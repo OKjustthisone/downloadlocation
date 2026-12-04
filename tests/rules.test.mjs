@@ -13,6 +13,7 @@ import {
   hostMatches,
   hostnameFromPattern,
   hostnameFromUrl,
+  isRoutingActive,
   localDateKey,
   matchRule,
   matchRules,
@@ -680,6 +681,22 @@ test('localDateKey and displayPath format output', () => {
   assert.equal(localDateKey(new Date(2026, 0, 5, 23, 59)), '2026-01-05');
   assert.equal(displayPath('Docs/PDF'), '下载/Docs/PDF');
   assert.equal(displayPath(''), '下载/');
+});
+
+test('isRoutingActive is false when paused or nothing can match', () => {
+  assert.equal(isRoutingActive(null), false);
+  assert.equal(isRoutingActive(makeSettings([])), false);
+  assert.equal(isRoutingActive(makeSettings([], { enabled: false })), false);
+  assert.equal(isRoutingActive(makeSettings([makeRule({ enabled: false })])), false);
+  assert.equal(isRoutingActive(makeSettings([makeRule({ patterns: [] })])), false);
+  assert.equal(isRoutingActive(makeSettings([makeRule({ target: '../escape' })])), false);
+});
+
+test('isRoutingActive is true with a fallback folder or an enabled rule', () => {
+  assert.equal(isRoutingActive(makeSettings([], { fallbackFolder: 'Inbox' })), true);
+  assert.equal(isRoutingActive(makeSettings([], { fallbackFolder: 'Inbox/{year}' })), true);
+  assert.equal(isRoutingActive(makeSettings([makeRule()])), true);
+  assert.equal(isRoutingActive(makeSettings([makeRule({ target: 'Docs/{ext}' })])), true);
 });
 
 test('uid returns unique values', () => {

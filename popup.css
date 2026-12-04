@@ -466,6 +466,11 @@ p {
   color: var(--amber);
 }
 
+.recent-rule.coop {
+  background: var(--green-soft);
+  color: var(--green-strong);
+}
+
 .recent-path {
   overflow: hidden;
   color: var(--text-3);
