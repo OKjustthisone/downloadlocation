@@ -30,6 +30,7 @@ import {
   validateRuleDraft,
   validateTargetFolder,
 } from './lib/rules.js';
+import { revealDownload } from './lib/download-reveal.js';
 import {
   clearHistory,
   ensureSettings,
@@ -1242,31 +1243,8 @@ async function showDownload(id) {
   if (!Number.isFinite(downloadId)) return;
 
   try {
-    await new Promise((resolve, reject) => {
-      const downloads = globalThis.chrome?.downloads;
-      if (!downloads) {
-        reject(new Error('Downloads API unavailable'));
-        return;
-      }
-
-      const done = () => {
-        const error = globalThis.chrome?.runtime?.lastError;
-        if (error) reject(new Error(error.message));
-        else resolve();
-      };
-
-      try {
-        if (typeof downloads.show === 'function') {
-          downloads.show(downloadId, done);
-        } else if (typeof downloads.showDefaultFolder === 'function') {
-          downloads.showDefaultFolder(done);
-        } else {
-          reject(new Error('Downloads API unavailable'));
-        }
-      } catch (error) {
-        reject(error);
-      }
-    });
+    // downloads.show() accepts only the download id; see lib/download-reveal.js.
+    await revealDownload(globalThis.chrome?.downloads, downloadId);
   } catch (error) {
     console.warn('[LocationDL] Could not reveal download', error);
     showToast('无法定位文件，可能已被移动或删除', 'error');
